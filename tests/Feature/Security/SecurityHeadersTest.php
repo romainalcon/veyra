@@ -45,17 +45,17 @@ test('HSTS is only sent over HTTPS', function () {
 
 test('extensions may add script, frame and image origins to the policy', function () {
     config([
-        'veyra.csp.script_src' => ['https://cdn.paddle.com'],
-        'veyra.csp.frame_src' => ['https://buy.paddle.com'],
-        'veyra.csp.img_src' => ['https://cdn.paddle.com'],
+        'veyra.csp.script_src' => ['https://cdn.example.com'],
+        'veyra.csp.frame_src' => ['https://pay.example.com'],
+        'veyra.csp.img_src' => ['https://cdn.example.com'],
     ]);
 
     $policy = app(SecurityHeaders::class)->policy('abc');
 
     expect($policy)
-        ->toContain("script-src 'self' 'nonce-abc' https://cdn.paddle.com")
-        ->toContain("frame-src 'self' https://buy.paddle.com")
-        ->toContain("img-src 'self' data: https://cdn.paddle.com");
+        ->toContain("script-src 'self' 'nonce-abc' https://cdn.example.com")
+        ->toContain("frame-src 'self' https://pay.example.com")
+        ->toContain("img-src 'self' data: https://cdn.example.com");
 });
 
 test('the default policy only allows the instance itself', function () {

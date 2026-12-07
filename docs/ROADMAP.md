@@ -105,7 +105,7 @@
 - [x] No behaviour change: existing feature tests pass; Vitest/visual checks on key components; screenshots in the PR.
 
 ## Cloud extension (private repository)
-- [x] Plans and Paddle billing, billing page, plan enforcement on downgrade (`Entitlements`, `RaiseMonitorIntervals`).
+- [x] Plans and billing (Paddle first, then Creem: ADR-051), billing page, plan enforcement on downgrade (`Entitlements`, `RaiseMonitorIntervals`).
 - [x] Operator console for instance administrators with audit log (ADR-031).
 - [x] Pricing and legal public pages through `PublicNavigation`.
 - [x] Operator impersonation through the core `Impersonation` contract and banner (ADR-038).
